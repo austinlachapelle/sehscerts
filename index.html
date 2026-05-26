@@ -129,9 +129,16 @@
   }
 
   @media print {
-    body { background: white; }
-    .certificate-page { width: 11in; height: 8.5in; margin: 0; box-shadow: none; page-break-after: always; }
-    @page { size: 11in 8.5in landscape; margin: 0; }
+    html, body { width: 100%; margin: 0; padding: 0; background: white; }
+    #certificates { margin: 0; padding: 0; }
+    .certificate-page {
+      width: 9in; height: 6.7in; margin: 0 auto; box-shadow: none;
+      page-break-before: auto; break-before: auto;
+      page-break-after: auto; break-after: auto;
+      page-break-inside: avoid; break-inside: avoid;
+    }
+    .certificate-page + .certificate-page { page-break-before: always; break-before: page; }
+    @page { size: letter landscape; margin: 0.5in; }
   }
 </style>
 </head>
